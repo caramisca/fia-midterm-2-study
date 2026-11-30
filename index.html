@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#080a0d">
   <title>FIA · Midterm 2</title>
   <link rel="preload" href="assets/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="study.js" defer></script>
-  <script src="practice-test.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="study.js?v=3" defer></script>
+  <script src="practice-test.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,7 +21,7 @@
         <a href="#topics-2-3">Topics 2–3</a>
         <a href="#flashcards">Flashcards</a>
         <a href="#exercises">Exercises</a>
-        <a href="#topics">Topics</a>
+        <a href="#topics-2-3-test">Quiz</a>
       </nav>
       <a class="button nav-cta" href="FIA_Midterm2_A4_Reference.pdf">A4 sheet</a>
     </div>
@@ -38,7 +38,7 @@
           <a class="button primary" href="#flashcards">Start flashcards</a>
           <a class="button" href="FIA_Midterm2_A4_Reference.pdf">Open A4 sheet</a>
         </div>
-        <p class="hero-meta">48 flashcards <span aria-hidden="true">·</span> <a href="#topics-2-3">Topics 2–3 practice and test</a></p>
+        <p class="hero-meta">48 flashcards <span aria-hidden="true">·</span> <a href="#topics-2-3">Topics 2–3 practice and quiz</a></p>
       </div>
     </section>
 
@@ -61,40 +61,43 @@
       </aside>
     </div>
 
-    <section class="section" id="flashcards" aria-labelledby="flash-title">
+    <section class="section study-module" id="flashcards" aria-labelledby="flash-title">
       <h2 id="flash-title">Flashcards</h2>
       <p class="section-intro">Say your answer before revealing it. Mark any card you hesitated on for review.</p>
-      <div class="panel deck">
+      <div class="panel study-panel deck">
         <div class="deck-top">
           <label for="topic">Topic <select id="topic"><option value="all">All topics</option></select></label>
           <label class="checkbox"><input id="review" type="checkbox"> Review marked cards only</label>
         </div>
-        <div class="deck-progress" aria-live="polite"><span id="position"></span><span id="mastered"></span></div>
-        <progress id="progress" value="0" max="48" aria-label="Cards learned"></progress>
-        <div class="flash" aria-live="polite">
+        <div class="study-meta"><span id="position"></span><span id="mastered"></span></div>
+        <progress class="study-progress" id="progress" value="0" max="48" aria-label="Cards learned"></progress>
+        <div class="study-surface flash" aria-live="polite">
           <p class="eyebrow" id="card-topic"></p>
           <h3 id="question">Loading flashcards…</h3>
           <p id="answer" hidden></p>
         </div>
-        <div class="deck-actions">
-          <button id="previous" type="button" aria-label="Previous card">Prev</button>
+        <div class="study-nav deck-actions" id="deck-actions">
+          <button id="previous" type="button" aria-label="Previous card">Previous</button>
           <button id="flip" type="button" class="primary" aria-controls="answer" aria-expanded="false">Show answer</button>
-          <button id="again" type="button" disabled>Review</button>
-          <button id="known" type="button" disabled>Got it</button>
           <button id="next" type="button" aria-label="Next card">Next</button>
         </div>
-        <p class="small deck-note">Progress is saved in this browser. Keyboard shortcuts: ← and → to navigate, Space to reveal, 1 to review, and 2 to mark as learned.</p>
+        <div class="study-nav card-rating" id="card-rating" hidden>
+          <button id="again" type="button">Review again</button>
+          <button id="known" type="button" class="primary">Mark as learned</button>
+        </div>
+        <button id="clear-card-review" type="button" class="primary" hidden>Show all cards</button>
+        <details class="study-help"><summary>Keyboard shortcuts</summary><p>Use ← and → to move between cards, Space to reveal, 1 to review, or 2 to mark as learned. Progress is saved in this browser.</p></details>
         <noscript>Enable JavaScript to use flashcards. The topics, exercises, and PDF are still available.</noscript>
       </div>
     </section>
 
     <section class="section" id="topics-2-3" aria-labelledby="focused-practice-title">
       <h2 id="focused-practice-title">Topics 2–3 practice</h2>
-      <p class="section-intro">The shared study examples cover these problem types. Try each calculation on paper, then open the worked solution. Use the test afterward with fresh values.</p>
+      <p class="section-intro">Try each calculation on paper, then open the worked solution. Take the quiz afterward to practice with fresh values.</p>
       <div class="actions practice-actions">
         <a class="button" href="#topic-2-practice">Topic 2 examples</a>
         <a class="button" href="#topic-3-practice">Topic 3 examples</a>
-        <a class="button primary" href="#topics-2-3-test">Take the test</a>
+        <a class="button primary" href="#topics-2-3-test">Take the quiz</a>
       </div>
 
       <section class="practice-group" id="topic-2-practice" aria-labelledby="topic-2-title">
@@ -272,19 +275,34 @@
         </div>
       </section>
 
-      <section class="practice-group" id="topics-2-3-test" aria-labelledby="practice-test-title">
-        <div class="panel practice-test">
-          <h3 id="practice-test-title" tabindex="-1">Topics 2–3 test</h3>
-          <p id="practice-test-instructions" class="section-intro">Try these 14 questions in about 25 minutes. Work on paper, then enter or select your answers. The score and explanations appear when you submit. Use a decimal or fraction for numeric answers. For percentages, omit the percent sign. Select Start over to reshuffle the questions and choices.</p>
+      <section class="practice-group study-module" id="topics-2-3-test" aria-labelledby="practice-test-title">
+        <h3 id="practice-test-title">Topics 2–3 quiz</h3>
+        <p id="practice-test-instructions" class="section-intro">14 questions · About 25 minutes. Work on paper, then enter your answers. You can go back before scoring.</p>
+        <div class="panel study-panel">
           <form id="practice-test" aria-describedby="practice-test-instructions" autocomplete="off" hidden>
-            <div id="practice-questions"></div>
-            <div class="practice-test-actions">
-              <button class="primary" type="submit">Check answers</button>
-              <button type="reset">Start over</button>
+            <div id="quiz-session">
+              <div class="study-meta"><span id="quiz-position"></span><span id="quiz-answered"></span></div>
+              <progress class="study-progress" id="quiz-progress" value="0" max="14" aria-label="Quiz position"></progress>
+              <div class="study-surface quiz-question" id="practice-questions"></div>
+              <div class="study-nav quiz-actions">
+                <button id="quiz-previous" type="button">Previous</button>
+                <button id="quiz-advance" type="submit" class="primary">Next question</button>
+              </div>
+              <div class="quiz-footer">
+                <button id="quiz-restart" type="reset" class="quiet-button">Start over</button>
+                <button id="quiz-back-to-score" type="button" class="quiet-button" hidden>Back to score</button>
+              </div>
             </div>
-            <div id="practice-score" class="practice-score" aria-live="polite" tabindex="-1" hidden></div>
+            <div class="study-surface quiz-results" id="quiz-results" hidden>
+              <h4 id="practice-score" tabindex="-1"></h4>
+              <p id="quiz-summary"></p>
+              <div class="study-nav result-actions">
+                <button id="quiz-review" class="primary" type="button">Review answers</button>
+                <button type="reset">Start over</button>
+              </div>
+            </div>
           </form>
-          <noscript>Enable JavaScript to use the scored test. The worked examples above can still be opened.</noscript>
+          <noscript>Enable JavaScript to take the quiz. You can still open the worked examples above.</noscript>
         </div>
       </section>
     </section>

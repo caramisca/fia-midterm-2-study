@@ -81,11 +81,22 @@ const practiceBank = [
 ];
 
 const practiceForm = document.getElementById('practice-test');
-const practiceOutput = document.getElementById('practice-score');
 const practiceQuestions = document.getElementById('practice-questions');
+const quizSession = document.getElementById('quiz-session');
+const quizResults = document.getElementById('quiz-results');
+const quizScore = document.getElementById('practice-score');
+const quizPosition = document.getElementById('quiz-position');
+const quizAnswered = document.getElementById('quiz-answered');
+const quizProgress = document.getElementById('quiz-progress');
+const quizPrevious = document.getElementById('quiz-previous');
+const quizAdvance = document.getElementById('quiz-advance');
+const quizRestart = document.getElementById('quiz-restart');
+const quizBackToScore = document.getElementById('quiz-back-to-score');
 const practiceLayoutKey = 'fia-topics-2-3-practice-layout-v1';
 let practiceItems = [];
 let previousPracticeLayout;
+let quizIndex = 0;
+let reviewing = false;
 
 try {
   previousPracticeLayout = JSON.parse(sessionStorage.getItem(practiceLayoutKey));
@@ -102,31 +113,18 @@ function shuffledIndices(count) {
   return order;
 }
 
-function startPracticeAttempt() {
+function startPracticeAttempt(focusQuestion) {
   const questionOrder = shuffledIndices(practiceBank.length);
   if (questionOrder.every((index, position) => index === previousPracticeLayout?.questions?.[position])) {
     [questionOrder[0], questionOrder[1]] = [questionOrder[1], questionOrder[0]];
   }
   const correctPositions = [];
-  const rendered = document.createDocumentFragment();
 
-  practiceItems = questionOrder.map((questionIndex, position) => {
+  practiceItems = questionOrder.map((questionIndex) => {
     const question = practiceBank[questionIndex];
-    const questionId = questionIndex + 1;
-    const fieldset = document.createElement('fieldset');
-    fieldset.className = 'practice-question';
-    const legend = document.createElement('legend');
-    legend.textContent = `${position + 1}. ${question.prompt}`;
-    fieldset.append(legend);
-    const name = `practice-answer-${questionId}`;
-    const feedback = document.createElement('p');
-    feedback.id = `practice-feedback-${questionId}`;
-    feedback.className = 'practice-feedback';
-    feedback.hidden = true;
-    fieldset.setAttribute('aria-describedby', feedback.id);
-
+    let choiceOrder = [];
     if (question.choices) {
-      const choiceOrder = shuffledIndices(question.choices.length);
+      choiceOrder = shuffledIndices(question.choices.length);
       const correctPosition = choiceOrder.indexOf(question.correct);
       if (correctPosition === previousPracticeLayout?.correctPositions?.[questionIndex]) {
         const offset = 1 + Math.floor(Math.random() * (choiceOrder.length - 1));
@@ -134,42 +132,19 @@ function startPracticeAttempt() {
         [choiceOrder[correctPosition], choiceOrder[nextPosition]] = [choiceOrder[nextPosition], choiceOrder[correctPosition]];
       }
       correctPositions[questionIndex] = choiceOrder.indexOf(question.correct);
-
-      for (const choiceIndex of choiceOrder) {
-        const label = document.createElement('label');
-        label.className = 'practice-option';
-        const input = document.createElement('input');
-        input.type = 'radio';
-        input.name = name;
-        input.value = String(choiceIndex);
-        label.append(input, document.createTextNode(question.choices[choiceIndex]));
-        fieldset.append(label);
-      }
-    } else {
-      const label = document.createElement('label');
-      label.className = 'practice-number';
-      const input = document.createElement('input');
-      input.name = name;
-      input.inputMode = 'decimal';
-      input.autocomplete = 'off';
-      label.append(document.createTextNode('Your answer'), input);
-      fieldset.append(label);
     }
-
-    fieldset.append(feedback);
-    rendered.append(fieldset);
-    return { question, name, fieldset, feedback };
+    return { question, questionIndex, choiceOrder, value: '' };
   });
 
-  practiceQuestions.replaceChildren(rendered);
-  practiceOutput.textContent = '';
-  practiceOutput.hidden = true;
   previousPracticeLayout = { questions: questionOrder, correctPositions };
   try {
     sessionStorage.setItem(practiceLayoutKey, JSON.stringify(previousPracticeLayout));
   } catch {
     // Keep the current layout in memory even when the browser blocks storage.
   }
+  quizIndex = 0;
+  reviewing = false;
+  renderPracticeQuestion(focusQuestion);
 }
 
 function readPracticeNumber(answer) {
@@ -179,37 +154,153 @@ function readPracticeNumber(answer) {
   return numerator / denominator;
 }
 
-practiceForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const submitted = new FormData(practiceForm);
-  let score = 0;
-  let unanswered = 0;
+function hasCorrectAnswer({ question, value }) {
+  return question.choices
+    ? value === String(question.correct)
+    : Math.abs(readPracticeNumber(value) - question.correct) < 0.0005;
+}
 
-  for (const { question, name, fieldset, feedback } of practiceItems) {
-    const answer = (submitted.get(name) ?? '').trim();
-    const correct = question.choices
-      ? answer === String(question.correct)
-      : Math.abs(readPracticeNumber(answer) - question.correct) < 0.0005;
-    const expected = question.choices ? question.choices[question.correct] : question.correct;
-    if (correct) score += 1;
-    if (!answer) unanswered += 1;
-    fieldset.dataset.result = correct ? 'correct' : 'review';
-    const status = correct ? 'Correct.' : `${answer ? 'Review.' : 'Unanswered.'} Correct answer: ${expected}.`;
-    feedback.textContent = `${status} ${question.explanation}`;
-    feedback.hidden = false;
+function updateQuizAnswerCount() {
+  quizAnswered.textContent = reviewing ? 'Answer review' : `${practiceItems.filter(({ value }) => value !== '').length} answered`;
+}
+
+function renderPracticeQuestion(focusQuestion) {
+  const item = practiceItems[quizIndex];
+  const { question, questionIndex, choiceOrder, value } = item;
+  const fieldset = document.createElement('fieldset');
+  fieldset.className = 'practice-question';
+  if (reviewing) fieldset.disabled = true;
+  const legend = document.createElement('legend');
+  legend.textContent = question.prompt;
+  legend.tabIndex = -1;
+  fieldset.append(legend);
+  const name = `practice-answer-${questionIndex + 1}`;
+
+  if (question.choices) {
+    const choices = document.createElement('div');
+    choices.className = 'practice-options';
+    for (const choiceIndex of choiceOrder) {
+      const label = document.createElement('label');
+      label.className = 'practice-option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = String(choiceIndex);
+      input.checked = value === input.value;
+      label.append(input, document.createTextNode(question.choices[choiceIndex]));
+      if (reviewing && (choiceIndex === question.correct || input.checked)) {
+        const note = document.createElement('span');
+        note.className = 'practice-choice-note';
+        note.textContent = choiceIndex === question.correct ? 'Correct answer' : 'Your answer';
+        label.append(note);
+      }
+      choices.append(label);
+    }
+    fieldset.append(choices);
+  } else {
+    const label = document.createElement('label');
+    label.className = 'practice-number';
+    const input = document.createElement('input');
+    input.name = name;
+    input.inputMode = 'decimal';
+    input.value = value;
+    input.setAttribute('aria-describedby', 'quiz-number-hint quiz-number-error');
+    label.append(document.createTextNode('Your answer'), input);
+    const hint = document.createElement('p');
+    hint.id = 'quiz-number-hint';
+    hint.className = 'small';
+    hint.textContent = 'Use a decimal or fraction. For percentages, enter the number only.';
+    const error = document.createElement('p');
+    error.id = 'quiz-number-error';
+    error.className = 'quiz-error';
+    fieldset.append(label, hint, error);
   }
 
-  const blanks = unanswered ? ` ${unanswered} unanswered.` : '';
-  practiceOutput.textContent = `Score: ${score} / ${practiceItems.length}.${blanks} See the explanation below each question.`;
-  practiceOutput.hidden = false;
-  practiceOutput.focus();
+  if (reviewing) {
+    const correct = hasCorrectAnswer(item);
+    const expected = question.choices ? question.choices[question.correct] : question.correct;
+    const feedback = document.createElement('p');
+    feedback.className = 'practice-feedback';
+    feedback.dataset.result = correct ? 'correct' : 'review';
+    const status = document.createElement('strong');
+    status.textContent = correct ? 'Correct' : value ? 'Incorrect' : 'Unanswered';
+    const answerNote = correct ? '' : ` The correct answer is ${expected}.`;
+    feedback.append(status, document.createTextNode(`.${answerNote} ${question.explanation}`));
+    fieldset.append(feedback);
+  }
+
+  practiceQuestions.replaceChildren(fieldset);
+  quizPosition.textContent = `Question ${quizIndex + 1} of ${practiceItems.length}`;
+  quizProgress.max = practiceItems.length;
+  quizProgress.value = quizIndex + 1;
+  updateQuizAnswerCount();
+  quizPrevious.disabled = quizIndex === 0;
+  quizAdvance.textContent = quizIndex < practiceItems.length - 1 ? 'Next question' : reviewing ? 'Back to score' : 'See results';
+  quizRestart.hidden = reviewing;
+  quizBackToScore.hidden = !reviewing || quizIndex === practiceItems.length - 1;
+  quizResults.hidden = true;
+  quizSession.hidden = false;
+  if (focusQuestion) legend.focus();
+}
+
+function showQuizResults() {
+  const score = practiceItems.filter(hasCorrectAnswer).length;
+  const unanswered = practiceItems.filter(({ value }) => value === '').length;
+  quizScore.textContent = `${score} of ${practiceItems.length} correct`;
+  document.getElementById('quiz-summary').textContent = unanswered
+    ? `${unanswered} unanswered. Review each question to see how to solve it.`
+    : 'Review each question to see how to solve it.';
+  quizSession.hidden = true;
+  quizResults.hidden = false;
+  quizScore.focus();
+}
+
+practiceQuestions.addEventListener('input', (event) => {
+  const input = event.target;
+  practiceItems[quizIndex].value = input.value.trim();
+  if (input.hasAttribute('aria-invalid')) {
+    input.removeAttribute('aria-invalid');
+    document.getElementById('quiz-number-error').textContent = '';
+  }
+  updateQuizAnswerCount();
 });
+
+practiceForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (quizSession.hidden) return;
+  const { question, value } = practiceItems[quizIndex];
+  if (!reviewing && !question.choices && value && !Number.isFinite(readPracticeNumber(value))) {
+    const input = practiceQuestions.querySelector('input');
+    input.setAttribute('aria-invalid', 'true');
+    document.getElementById('quiz-number-error').textContent = 'Enter a number such as 0.5 or 1/2, or leave it blank to skip.';
+    input.focus();
+    return;
+  }
+  if (quizIndex === practiceItems.length - 1) {
+    showQuizResults();
+  } else {
+    quizIndex += 1;
+    renderPracticeQuestion(true);
+  }
+});
+
+quizPrevious.addEventListener('click', () => {
+  quizIndex -= 1;
+  renderPracticeQuestion(true);
+});
+
+document.getElementById('quiz-review').addEventListener('click', () => {
+  reviewing = true;
+  quizIndex = Math.max(0, practiceItems.findIndex((item) => !hasCorrectAnswer(item)));
+  renderPracticeQuestion(true);
+});
+
+quizBackToScore.addEventListener('click', showQuizResults);
 
 practiceForm.addEventListener('reset', (event) => {
   event.preventDefault();
-  startPracticeAttempt();
-  document.getElementById('practice-test-title').focus();
+  startPracticeAttempt(true);
 });
 
-startPracticeAttempt();
+startPracticeAttempt(false);
 practiceForm.hidden = false;

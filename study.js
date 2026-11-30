@@ -86,6 +86,8 @@ const again = byId('again');
 const known = byId('known');
 const previous = byId('previous');
 const next = byId('next');
+const cardRating = byId('card-rating');
+const clearCardReview = byId('clear-card-review');
 let current = 0;
 let visibleCards = cards;
 let statuses = {};
@@ -103,8 +105,8 @@ function reveal(show) {
   answer.hidden = !show;
   flip.textContent = show ? 'Hide answer' : 'Show answer';
   flip.setAttribute('aria-expanded', String(show));
-  again.disabled = !show;
-  known.disabled = !show;
+  flip.classList.toggle('primary', !show);
+  cardRating.hidden = !show;
 }
 
 function renderCard() {
@@ -116,9 +118,11 @@ function renderCard() {
   byId('progress').max = cards.length;
   byId('progress').value = learned;
   byId('card-topic').textContent = card?.topic ?? '';
-  byId('question').textContent = card?.question ?? 'No cards marked for review in this topic.';
+  byId('question').textContent = card?.question ?? 'No cards to review in this topic.';
   answer.textContent = card?.answer ?? '';
   flip.disabled = !card;
+  byId('deck-actions').hidden = !card;
+  clearCardReview.hidden = Boolean(card);
   previous.disabled = visibleCards.length < 2;
   next.disabled = visibleCards.length < 2;
   reveal(false);
@@ -152,7 +156,7 @@ function mark(status) {
     current = (current + 1) % visibleCards.length;
     renderCard();
   }
-  if (flip.disabled) reviewFilter.focus({ preventScroll: true });
+  if (flip.disabled) clearCardReview.focus({ preventScroll: true });
   else flip.focus({ preventScroll: true });
 }
 
@@ -163,6 +167,11 @@ previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 again.addEventListener('click', () => mark('again'));
 known.addEventListener('click', () => mark('known'));
+clearCardReview.addEventListener('click', () => {
+  reviewFilter.checked = false;
+  applyFilters(0);
+  flip.focus();
+});
 
 document.querySelector('.deck').addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select')) return;
@@ -178,6 +187,13 @@ document.querySelector('.deck').addEventListener('keydown', (event) => {
 });
 
 renderCard();
+
+const siteHeader = document.querySelector('.site-header');
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--sticky-offset', `${siteHeader.offsetHeight}px`);
+  }).observe(siteHeader);
+}
 
 const heroThreads = document.querySelector('.hero-threads');
 const threadContext = heroThreads?.getContext('2d');
