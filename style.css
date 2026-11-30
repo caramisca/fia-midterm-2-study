@@ -203,7 +203,7 @@ td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line
 .practice-example .worked > summary { color: var(--accent); }
 .practice-example th, .practice-example td { padding-inline: 4px; vertical-align: top; }
 .practice-test { max-width: 900px; padding: clamp(16px, 4vw, 30px); }
-#practice-questions h4 { margin: 25px 0 12px; color: var(--accent); font-size: 1.05rem; }
+#practice-test-title { scroll-margin-top: calc(var(--header-height) + 18px); }
 .practice-question { margin: 0; min-inline-size: 0; padding: 0 0 14px; border: 0; }
 .practice-question legend { inline-size: 100%; max-inline-size: 100%; padding: 11px 0 8px; font-weight: 650; overflow-wrap: anywhere; }
 .practice-question + .practice-question legend { border-top: 1px solid var(--line); }

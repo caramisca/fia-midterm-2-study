@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="study.js" defer></script>
-  <script src="practice-test.js" defer></script>
+  <script src="practice-test.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -274,9 +274,9 @@
 
       <section class="practice-group" id="topics-2-3-test" aria-labelledby="practice-test-title">
         <div class="panel practice-test">
-          <h3 id="practice-test-title">Topics 2–3 test</h3>
-          <p id="practice-test-instructions" class="section-intro">Try these 14 questions in about 25 minutes. Work on paper, then enter or select your answers. The score and explanations appear when you submit. Use a decimal or fraction for numeric answers. For percentages, omit the percent sign.</p>
-          <form id="practice-test" aria-describedby="practice-test-instructions" hidden>
+          <h3 id="practice-test-title" tabindex="-1">Topics 2–3 test</h3>
+          <p id="practice-test-instructions" class="section-intro">Try these 14 questions in about 25 minutes. Work on paper, then enter or select your answers. The score and explanations appear when you submit. Use a decimal or fraction for numeric answers. For percentages, omit the percent sign. Select Start over to reshuffle the questions and choices.</p>
+          <form id="practice-test" aria-describedby="practice-test-instructions" autocomplete="off" hidden>
             <div id="practice-questions"></div>
             <div class="practice-test-actions">
               <button class="primary" type="submit">Check answers</button>
