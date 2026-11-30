@@ -5,51 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="FIA Midterm 2 study guide, interactive flashcards, and worked practice exercises.">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#080a0d">
   <title>FIA · Midterm 2</title>
+  <link rel="preload" href="assets/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="study.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="shell bar">
-      <a class="brand" href="#top" aria-label="FIA Midterm 2 home">FIA<span> / </span>Midterm 2</a>
+      <a class="brand" href="#top" aria-label="FIA Midterm 2 home"><span class="brand-mark">FIA<span>.</span></span><span class="brand-caption">Midterm 2</span></a>
       <nav aria-label="Sections">
+        <a href="#study-plan">Study plan</a>
         <a href="#flashcards">Flashcards</a>
         <a href="#exercises">Exercises</a>
         <a href="#topics">Topics</a>
       </nav>
+      <a class="button nav-cta" href="FIA_Midterm2_A4_Reference.pdf">A4 sheet</a>
     </div>
   </header>
 
-  <main class="shell" id="top">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Fundamentals of Artificial Intelligence</p>
-        <h1>Prepare for<br>Midterm 2</h1>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero-threads" width="1440" height="550" aria-hidden="true"></canvas>
+      <div class="shell hero-content">
+        <p class="hero-kicker">Fundamentals of Artificial Intelligence</p>
+        <h1 id="hero-title">Prepare for <span>Midterm 2.</span></h1>
         <p class="intro">Trace algorithms on paper, test what you can explain from memory, and copy the formulas you want to bring.</p>
         <div class="actions">
           <a class="button primary" href="#flashcards">Start flashcards</a>
           <a class="button" href="FIA_Midterm2_A4_Reference.pdf">Open A4 sheet</a>
         </div>
+        <p class="hero-meta">48 flashcards <span aria-hidden="true">·</span> 12 worked exercises</p>
       </div>
-      <aside class="exam-note" aria-labelledby="exam-title">
+    </section>
+
+    <div class="shell study-content">
+    <div class="overview" id="study-plan">
+      <section class="panel plan" aria-labelledby="plan-title">
+        <h2 id="plan-title">Two-hour study plan</h2>
+        <ol>
+          <li><strong>30 min</strong><span>Trace UCS, A*, and alpha–beta. <a href="#ex-search">E3–E4</a></span></li>
+          <li><strong>35 min</strong><span>Practice chaining, Minesweeper, near misses, and disorder. <a href="#ex-rules">E2</a>, <a href="#ex-csp">E5–E7</a></span></li>
+          <li><strong>30 min</strong><span>Work through logistic prediction, evaluation, a weight update, and a filter. <a href="#ex-ml">E8–E11</a></span></li>
+          <li><strong>25 min</strong><span>Revisit marked flashcards and <a href="FIA_Midterm2_A4_Reference.pdf">copy the A4 notes by hand</a>.</span></li>
+        </ol>
+        <p class="small"><strong>Only 45 minutes?</strong> Do E3, E4, E5, and E7. Then copy the search priorities, pruning condition, Minesweeper equation, and disorder formula. Tomorrow, redo the problem that gave you the most trouble.</p>
+      </section>
+      <aside class="panel exam-note" aria-labelledby="exam-title">
         <h2 id="exam-title">Exam rules</h2>
         <p>Written, closed-book test. Bring blank A4 paper and a pen or pencil. You may bring <strong>one A4 sheet of handwritten notes</strong>.</p>
         <p>The scope includes lectures, seminars, labs, and additional materials posted in Teams. The announcement leaves the number of sides unspecified. The reference sheet fits on one side.</p>
       </aside>
     </div>
-
-    <section class="panel plan" aria-labelledby="plan-title">
-      <h2 id="plan-title">Two-hour study plan</h2>
-      <ol>
-        <li><strong>30 min</strong><span>Trace UCS, A*, and alpha–beta. <a href="#ex-search">E3–E4</a></span></li>
-        <li><strong>35 min</strong><span>Practice chaining, Minesweeper, near misses, and disorder. <a href="#ex-rules">E2</a>, <a href="#ex-csp">E5–E7</a></span></li>
-        <li><strong>30 min</strong><span>Work through logistic prediction, evaluation, a weight update, and a filter. <a href="#ex-ml">E8–E11</a></span></li>
-        <li><strong>25 min</strong><span>Revisit marked flashcards and <a href="FIA_Midterm2_A4_Reference.pdf">copy the A4 notes by hand</a>.</span></li>
-      </ol>
-      <p class="small">Only 45 minutes? Do E3, E4, E5, and E7. Then copy the search priorities, pruning condition, Minesweeper equation, and disorder formula. Tomorrow, redo the problem that gave you the most trouble.</p>
-    </section>
 
     <section class="section" id="flashcards" aria-labelledby="flash-title">
       <h2 id="flash-title">Flashcards</h2>
@@ -180,6 +189,7 @@
       <p>The course announcement provides the topics and exam rules. The three lab themes are expert systems, Minesweeper, and mushroom classification. The practice exercises and study plan are independent study materials.</p>
       <p>More practice by topic: <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/problem-solving-videos/">MIT 6.034 problem-solving videos</a> and <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/pages/exams/">MIT 6.034 past exams</a>.</p>
     </footer>
+    </div>
   </main>
 </body>
 </html>

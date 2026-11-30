@@ -178,3 +178,29 @@ document.querySelector('.deck').addEventListener('keydown', (event) => {
 });
 
 renderCard();
+
+const heroThreads = document.querySelector('.hero-threads');
+const threadContext = heroThreads?.getContext('2d');
+
+if (threadContext) {
+  const { width, height } = heroThreads;
+  const gradient = threadContext.createLinearGradient(width * .02, height, width, height * .22);
+  gradient.addColorStop(0, 'rgba(73, 159, 215, 0)');
+  gradient.addColorStop(.48, 'rgba(84, 166, 218, .22)');
+  gradient.addColorStop(.84, 'rgba(84, 166, 218, .32)');
+  gradient.addColorStop(1, 'rgba(46, 125, 183, .16)');
+  threadContext.strokeStyle = gradient;
+  threadContext.lineWidth = 1.2;
+
+  for (let index = 0; index < 32; index += 1) {
+    const offset = index / 31;
+    threadContext.beginPath();
+    threadContext.moveTo(width * -.12, height * (1.14 + .28 * offset));
+    threadContext.bezierCurveTo(
+      width * .29, height * (1 + .25 * offset),
+      width * (.52 - .12 * offset), height * (.18 + .82 * offset),
+      width * 1.06, height * (.13 + .37 * offset),
+    );
+    threadContext.stroke();
+  }
+}
