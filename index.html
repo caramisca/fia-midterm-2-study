@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ro">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Recapitulare FIA, flashcarduri și exerciții pentru Midterm 2.">
+  <meta name="description" content="FIA Midterm 2 study guide, interactive flashcards, and worked practice exercises.">
   <meta name="theme-color" content="#f8f7f2">
   <title>FIA · Midterm 2</title>
   <link rel="stylesheet" href="style.css">
@@ -13,11 +13,11 @@
 <body>
   <header class="site-header">
     <div class="shell bar">
-      <a class="brand" href="#top" aria-label="FIA Midterm 2, început">FIA<span> / </span>Midterm 2</a>
-      <nav aria-label="Secțiuni">
-        <a href="#flashcarduri">Flashcarduri</a>
-        <a href="#exercitii">Exerciții</a>
-        <a href="#teme">Teme</a>
+      <a class="brand" href="#top" aria-label="FIA Midterm 2 home">FIA<span> / </span>Midterm 2</a>
+      <nav aria-label="Sections">
+        <a href="#flashcards">Flashcards</a>
+        <a href="#exercises">Exercises</a>
+        <a href="#topics">Topics</a>
       </nav>
     </div>
   </header>
@@ -25,162 +25,160 @@
   <main class="shell" id="top">
     <div class="hero">
       <div>
-        <p class="eyebrow">Fundamentele inteligenței artificiale</p>
-        <h1>Pregătire pentru<br>Midterm 2</h1>
-        <p class="intro">Învață să trasezi algoritmii pe hârtie, verifică ce poți explica din memorie și copiază formulele de care ai nevoie.</p>
+        <p class="eyebrow">Fundamentals of Artificial Intelligence</p>
+        <h1>Prepare for<br>Midterm 2</h1>
+        <p class="intro">Trace algorithms on paper, test what you can explain from memory, and copy the formulas you want to bring.</p>
         <div class="actions">
-          <a class="button primary" href="#flashcarduri">Începe flashcardurile</a>
-          <a class="button" href="FIA_Midterm2_Fisa_A4.pdf">Deschide fișa A4</a>
+          <a class="button primary" href="#flashcards">Start flashcards</a>
+          <a class="button" href="FIA_Midterm2_A4_Reference.pdf">Open A4 sheet</a>
         </div>
       </div>
       <aside class="exam-note" aria-labelledby="exam-title">
-        <h2 id="exam-title">Regulile din anunț</h2>
-        <p>Test scris, cu cărțile închise. Ia foi A4 curate și pix sau creion. Este permisă <strong>o foaie A4 cu notițe scrise de mână</strong>.</p>
-        <p>Cursuri, seminare, laboratoare și materialele suplimentare din Teams intră în tematică. Anunțul nu precizează față/verso. Modelul PDF încape pe o singură față.</p>
+        <h2 id="exam-title">Exam rules</h2>
+        <p>Written, closed-book test. Bring blank A4 paper and a pen or pencil. You may bring <strong>one A4 sheet of handwritten notes</strong>.</p>
+        <p>The scope includes lectures, seminars, labs, and additional materials posted in Teams. The announcement leaves the number of sides unspecified. The reference sheet fits on one side.</p>
       </aside>
     </div>
 
     <section class="panel plan" aria-labelledby="plan-title">
-      <h2 id="plan-title">Plan de 2 ore</h2>
+      <h2 id="plan-title">Two-hour study plan</h2>
       <ol>
-        <li><strong>30 min</strong><span>Trasează UCS, A* și alpha–beta. <a href="#ex-search">E3–E4</a></span></li>
-        <li><strong>35 min</strong><span>Lucrează regulile, Minesweeper, near miss și disorder. <a href="#ex-rules">E2</a>, <a href="#ex-csp">E5–E7</a></span></li>
-        <li><strong>30 min</strong><span>Calculează un scor logistic, o actualizare de greutate și un filtru. <a href="#ex-ml">E8–E11</a></span></li>
-        <li><strong>25 min</strong><span>Repetă cardurile marcate și copiază <a href="FIA_Midterm2_Fisa_A4.pdf">fișa de mână</a>.</span></li>
+        <li><strong>30 min</strong><span>Trace UCS, A*, and alpha–beta. <a href="#ex-search">E3–E4</a></span></li>
+        <li><strong>35 min</strong><span>Practice chaining, Minesweeper, near misses, and disorder. <a href="#ex-rules">E2</a>, <a href="#ex-csp">E5–E7</a></span></li>
+        <li><strong>30 min</strong><span>Work through logistic prediction, evaluation, a weight update, and a filter. <a href="#ex-ml">E8–E11</a></span></li>
+        <li><strong>25 min</strong><span>Revisit marked flashcards and <a href="FIA_Midterm2_A4_Reference.pdf">copy the A4 notes by hand</a>.</span></li>
       </ol>
-      <p class="small">Ai doar 45 de minute? Fă E3, E4, E5 și E7, apoi scrie pe A4 prioritățile de căutare, condiția de tăiere, ecuația Minesweeper și formula pentru disorder. Mâine, refă din memorie exercițiul la care ai ezitat cel mai mult.</p>
+      <p class="small">Only 45 minutes? Do E3, E4, E5, and E7. Then copy the search priorities, pruning condition, Minesweeper equation, and disorder formula. Tomorrow, redo the problem that gave you the most trouble.</p>
     </section>
 
-    <section class="section" id="flashcarduri" aria-labelledby="flash-title">
-      <h2 id="flash-title">Flashcarduri</h2>
-      <p class="section-intro">Spune răspunsul cu voce tare înainte să-l afișezi. Marchează cu „Repetă” fiecare card la care ai ezitat.</p>
+    <section class="section" id="flashcards" aria-labelledby="flash-title">
+      <h2 id="flash-title">Flashcards</h2>
+      <p class="section-intro">Say your answer before revealing it. Mark any card you hesitated on for review.</p>
       <div class="panel deck">
         <div class="deck-top">
-          <label for="topic">Temă <select id="topic"><option value="all">Toate temele</option></select></label>
-          <label class="checkbox"><input id="review" type="checkbox"> Doar marcate pentru repetare</label>
+          <label for="topic">Topic <select id="topic"><option value="all">All topics</option></select></label>
+          <label class="checkbox"><input id="review" type="checkbox"> Review marked cards only</label>
         </div>
-        <div class="deck-progress" aria-live="polite">
-          <span id="position"></span><span id="mastered"></span>
-        </div>
-        <progress id="progress" value="0" max="48" aria-label="Carduri învățate"></progress>
+        <div class="deck-progress" aria-live="polite"><span id="position"></span><span id="mastered"></span></div>
+        <progress id="progress" value="0" max="48" aria-label="Cards learned"></progress>
         <div class="flash" aria-live="polite">
           <p class="eyebrow" id="card-topic"></p>
-          <h3 id="question">Se încarcă flashcardurile…</h3>
+          <h3 id="question">Loading flashcards…</h3>
           <p id="answer" hidden></p>
         </div>
         <div class="deck-actions">
-          <button id="previous" type="button" aria-label="Cardul precedent">←</button>
-          <button id="flip" type="button" class="primary" aria-controls="answer" aria-expanded="false">Arată răspunsul</button>
-          <button id="again" type="button" disabled>Repetă</button>
-          <button id="known" type="button" disabled>Știu</button>
-          <button id="next" type="button" aria-label="Cardul următor">→</button>
+          <button id="previous" type="button" aria-label="Previous card">Prev</button>
+          <button id="flip" type="button" class="primary" aria-controls="answer" aria-expanded="false">Show answer</button>
+          <button id="again" type="button" disabled>Review</button>
+          <button id="known" type="button" disabled>Got it</button>
+          <button id="next" type="button" aria-label="Next card">Next</button>
         </div>
-        <p class="small deck-note">Progresul rămâne în browserul folosit. Tastatură: ← / → pentru navigare, Space pentru răspuns, 1 pentru „Repetă”, 2 pentru „Știu”.</p>
-        <noscript>Activează JavaScript pentru flashcarduri. Poți folosi în continuare temele, exercițiile și PDF-ul.</noscript>
+        <p class="small deck-note">Progress is saved in this browser. Keyboard shortcuts: ← and → to navigate, Space to reveal, 1 to review, and 2 to mark as learned.</p>
+        <noscript>Enable JavaScript to use flashcards. The topics, exercises, and PDF are still available.</noscript>
       </div>
     </section>
 
-    <section class="section" id="exercitii" aria-labelledby="ex-title">
-      <h2 id="ex-title">Exerciții de antrenament</h2>
-      <p class="section-intro">Exercițiile sunt propuse pentru pregătire. Pentru o simulare scurtă, încearcă E2–E7 în 35 de minute și deschide soluțiile abia la final. Folosește restul pentru recapitulare.</p>
+    <section class="section" id="exercises" aria-labelledby="ex-title">
+      <h2 id="ex-title">Practice exercises</h2>
+      <p class="section-intro">For a short mock exam, attempt E2–E7 in 35 minutes. Open the solutions afterward. These are practice questions based on the course topics.</p>
       <div class="exercise-grid">
         <article class="panel exercise" id="ex-agent">
-          <h3>E1 · Agent inteligent</h3>
-          <p>Un agent joacă Minesweeper pe o tablă fixată înainte de primul click. Dă un exemplu pentru fiecare element PEAS. Caracterizează mediul prin observabilitate, dinamică și tipul deciziilor.</p>
-          <details><summary>Vezi soluția</summary><p><strong>P</strong> câștigă fără a deschide o mină, <strong>E</strong> tabla și minele, <strong>A</strong> deschide sau marchează o celulă, <strong>S</strong> valorile celulelor dezvăluite. Parțial observabil: pozițiile minelor sunt ascunse. Static dacă ignorăm cronometrul. Secvențial: un click schimbă informația și influențează mutările viitoare. Discret și, cu tabla fixă, determinist pentru o stare completă.</p></details>
+          <h3>E1 · Intelligent agents</h3>
+          <p>An agent plays Minesweeper on a board fixed before its first click. Give one example for each PEAS component. Describe the environment in terms of observability, dynamics, and the sequence of decisions.</p>
+          <details><summary>Show solution</summary><p><strong>P:</strong> win without revealing a mine. <strong>E:</strong> the board and its mines. <strong>A:</strong> reveal or flag a cell. <strong>S:</strong> revealed clue values. The environment is partially observable because the mines are hidden, static if we ignore the clock, and sequential because each move can affect later decisions. It is also discrete and deterministic given the full state and a fixed board.</p></details>
         </article>
         <article class="panel exercise" id="ex-rules">
-          <h3>E2 · Goal tree și chaining</h3>
-          <p>R1: <code>hartă ∧ accent → vizitator</code>. R2: <code>ecuson → vizitator</code>. R3: <code>vizitator ∧ aparat → turist</code>. Fapte inițiale: hartă, accent, aparat. Arată ce deduci forward și trasează verificarea backward pentru <code>turist</code>.</p>
-          <details><summary>Vezi soluția</summary><p>Forward: R1 adaugă <code>vizitator</code>, R3 adaugă <code>turist</code>. R2 nu se activează. Backward: <code>turist</code> cere AND(<code>vizitator</code>, <code>aparat</code>). <code>vizitator</code> cere OR(AND(<code>hartă</code>, <code>accent</code>), <code>ecuson</code>). Prima alternativă reușește și <code>aparat</code> este deja fapt.</p></details>
+          <h3>E2 · Goal trees and chaining</h3>
+          <p>R1: <code>map ∧ accent → visitor</code>. R2: <code>badge → visitor</code>. R3: <code>visitor ∧ camera → tourist</code>. Initial facts: map, accent, camera. Trace forward chaining and draw the backward-chaining tree for <code>tourist</code>.</p>
+          <details><summary>Show solution</summary><p>Forward: R1 adds <code>visitor</code>, then R3 adds <code>tourist</code>. R2 does not fire. Backward: <code>tourist</code> requires AND(<code>visitor</code>, <code>camera</code>). <code>visitor</code> requires OR(AND(<code>map</code>, <code>accent</code>), <code>badge</code>). The first alternative succeeds, and <code>camera</code> is already a fact.</p></details>
         </article>
         <article class="panel exercise" id="ex-search">
-          <h3>E3 · BFS, UCS, Greedy și A*</h3>
-          <p>Graf orientat. Muchii în ordinea generării: <code>S→A:1, S→B:4, A→C:2, A→G:9, B→G:3, C→G:2</code>. <code>h(S,A,B,C,G)=(4,3,2,2,0)</code>. Scopul este G. Scrie ordinea extragerii, drumul și costul pentru fiecare. BFS marchează starea la inserare. Testează scopul la extragere. La egalitate de prioritate, alege alfabetic.</p>
-          <details><summary>Vezi soluția</summary>
-            <table><thead><tr><th>Algoritm</th><th>Extrageri</th><th>Drum / cost</th></tr></thead><tbody>
+          <h3>E3 · BFS, UCS, Greedy, and A*</h3>
+          <p>Directed edges in generation order: <code>S→A:1, S→B:4, A→C:2, A→G:9, B→G:3, C→G:2</code>. <code>h(S,A,B,C,G)=(4,3,2,2,0)</code>. The goal is G. For each algorithm, give the removal order, path, and cost. BFS marks states when inserted. Test for the goal on removal. Break priority ties alphabetically.</p>
+          <details><summary>Show solution</summary>
+            <table><thead><tr><th>Algorithm</th><th>Removal order</th><th>Path / cost</th></tr></thead><tbody>
               <tr><td>BFS</td><td>S A B C G</td><td>S→A→G / 10</td></tr>
               <tr><td>UCS</td><td>S A C B G</td><td>S→A→C→G / 5</td></tr>
               <tr><td>Greedy</td><td>S B G</td><td>S→B→G / 7</td></tr>
               <tr><td>A*</td><td>S A C G</td><td>S→A→C→G / 5</td></tr>
             </tbody></table>
-            <p>A* după S are A(<var>f</var>=4), B(6). După A are C(5), B(6), G(10). După C are G(5), B(6). Verifică, de exemplu, consistența pentru S→A: 4 ≤ 1+3.</p>
+            <p>A* frontier after S: A(<var>f</var>=4), B(6). After A: C(5), B(6), G(10). After C: G(5), B(6). On S→A, the consistency inequality is 4 ≤ 1+3.</p>
           </details>
         </article>
         <article class="panel exercise" id="ex-minimax">
-          <h3>E4 · Minimax și alpha–beta</h3>
-          <p>Rădăcina MAX are trei copii MIN, parcurși stânga → dreapta. L are frunze <code>[4,6,5]</code>, M are <code>[3,8,9]</code>, R are <code>[7,5,8]</code>. Ce alege MAX? Ce frunze se taie și câte sunt evaluate?</p>
-          <details><summary>Vezi soluția</summary><p>L dă 4, deci rădăcina are α=4. La M prima frunză dă β=3. Deoarece 3≤4, se taie 8 și 9 din M. La R, β devine 7, apoi 5 și rămâne 5. MAX alege R cu valoarea 5. Sunt evaluate 7 frunze în ordinea 4, 6, 5, 3, 7, 5, 8.</p></details>
+          <h3>E4 · Minimax and alpha–beta</h3>
+          <p>A MAX root has three MIN children visited left to right. L has leaves <code>[4,6,5]</code>, M has <code>[3,8,9]</code>, and R has <code>[7,5,8]</code>. Which child does MAX choose? Which leaves are pruned and how many are evaluated?</p>
+          <details><summary>Show solution</summary><p>L returns 4, so the root has α=4. M's first leaf gives β=3. Since 3≤4, prune M's leaves 8 and 9. At R, β becomes 7, then 5, and stays there. MAX chooses R with value 5. Seven leaves are evaluated in order: 4, 6, 5, 3, 7, 5, 8.</p></details>
         </article>
         <article class="panel exercise" id="ex-csp">
-          <h3>E5 · CSP din Minesweeper</h3>
-          <p>Celulele A, B, C, D au domeniul {0,1}. Indiciile rămase dau <code>A+B=1</code>, <code>A+B+C=1</code>, <code>B+D=1</code>. Găsește celula sigură, enumeră soluțiile și calculează riscul pentru A dacă soluțiile sunt echiprobabile.</p>
-          <details><summary>Vezi soluția</summary><p>Scazi prima ecuație din a doua: C=0, deci sigură. Dacă B=0, A=1 și D=1. Dacă B=1, A=0 și D=0. Soluții (A,B,C,D): (1,0,0,1) și (0,1,0,0). A este mină într-una din două, deci P=1/2 sub ipoteza dată.</p></details>
+          <h3>E5 · Minesweeper CSP</h3>
+          <p>Cells A, B, C, and D have domain {0,1}. The remaining clues give <code>A+B=1</code>, <code>A+B+C=1</code>, and <code>B+D=1</code>. Find the safe cell, enumerate the solutions, and calculate the risk for A assuming both solutions are equally likely.</p>
+          <details><summary>Show solution</summary><p>Subtract the first equation from the second to get C=0, so C is safe. If B=0, then A=1 and D=1. If B=1, then A=0 and D=0. The solutions in (A,B,C,D) order are (1,0,0,1) and (0,1,0,0). A is a mine in one of two solutions, so its risk is 1/2 under the given assumption.</p></details>
         </article>
         <article class="panel exercise" id="ex-near">
-          <h3>E6 · One-shot și near miss</h3>
-          <p>Pornești de la un pod valid cu două picioare care susțin o traversă. Modelul nu cere explicit suportul din dreapta și reține o lățime de 20 cm. Primești un negativ identic, cu excepția faptului că piciorul din dreapta nu susține traversa. Apoi primești un pozitiv de 24 cm. Ce modifici?</p>
-          <details><summary>Vezi soluția</summary><p>Negativul este <em>near miss</em>. <strong>Require-link</strong> pe relația <code>susține(picior_dreapta, traversă)</code> specializează modelul. Pozitivul de 24 cm aplică <strong>close-interval</strong> la lățime, de la [20,20] la [20,24]. Păstrezi relația obligatorie.</p></details>
+          <h3>E6 · One-shot learning and near misses</h3>
+          <p>Start with a valid bridge made of two legs supporting a beam. The model records a width of 20 cm and leaves right-leg support optional. Then you see an otherwise identical negative example where the right leg fails to support the beam, followed by a positive example that is 24 cm wide. How do you update the model?</p>
+          <details><summary>Show solution</summary><p>The negative example is a <em>near miss</em>. Apply <strong>require-link</strong> to <code>supports(right_leg, beam)</code>. For the wider positive example, apply <strong>close-interval</strong> to expand the allowed width from [20,20] to [20,24]. Retain the required support relation.</p></details>
         </article>
         <article class="panel exercise" id="ex-tree">
-          <h3>E7 · Identification tree și disorder</h3>
-          <p>Ai 8 exemple, 4+ și 4−. Testul X separă (3+,1−) și (1+,3−). Testul Y separă (3+,0−) și (1+,4−). Calculează disorder pentru ambele. Ce test devine rădăcină? Ce clasă prezice ramura mixtă dacă te oprești acolo?</p>
-          <details><summary>Vezi soluția</summary><p><code>H(3/4,1/4)≈0,811</code>, deci D(X)=0,811. Pentru Y, prima ramură este pură. <code>H(1/5,4/5)≈0,722</code>. D(Y)=3/8·0+5/8·0,722≈0,451. Alegi Y. Dacă oprești arborele în ramura (1+,4−), clasa majoritară este −. Gain(Y)=1−0,451≈0,549.</p></details>
+          <h3>E7 · Identification trees and disorder</h3>
+          <p>There are 8 examples, 4+ and 4−. Test X makes branches (3+,1−) and (1+,3−). Test Y makes branches (3+,0−) and (1+,4−). Calculate disorder for each. Which test becomes the root? What class would the mixed branch predict if it were a leaf?</p>
+          <details><summary>Show solution</summary><p><code>H(3/4,1/4)≈0.811</code>, so D(X)=0.811. For Y, the first branch is pure. <code>H(1/5,4/5)≈0.722</code>. D(Y)=3/8·0+5/8·0.722≈0.451. Choose Y. A leaf for (1+,4−) predicts its majority class, −. The information gain is 1−0.451≈0.549.</p></details>
         </article>
         <article class="panel exercise" id="ex-ml">
-          <h3>E8 · Clasificare și regresie logistică</h3>
-          <p>Ai <code>x=(2,1), w=(1,−2), b=0</code>. Ce ieșire are regresia liniară? Ce probabilitate și clasă dă modelul logistic la prag 0,5, cu regula <code>p ≥ prag → 1</code>? Ce clasă obții la prag 0,6?</p>
-          <details><summary>Vezi soluția</summary><p><code>z=1·2−2·1+0=0</code>. Ieșirea liniară este 0. Sigmoid(0)=0,5. La prag 0,5 prezici clasa 1. La 0,6 prezici clasa 0. Dacă enunțul schimbă convenția la egalitate, o urmezi.</p></details>
+          <h3>E8 · Linear and logistic regression</h3>
+          <p>Given <code>x=(2,1), w=(1,−2), b=0</code>, compute the linear regression output. Find the logistic probability and class at threshold 0.5 using <code>p ≥ threshold → 1</code>. What is the class at threshold 0.6?</p>
+          <details><summary>Show solution</summary><p><code>z=1·2−2·1+0=0</code>. The linear output is 0. Sigmoid(0)=0.5. Predict class 1 at threshold 0.5 and class 0 at threshold 0.6. Use the question's convention for ties.</p></details>
         </article>
         <article class="panel exercise" id="ex-metrics">
-          <h3>E9 · Evaluarea clasificatorului</h3>
-          <p>Ai TP=8, FP=2, FN=4, TN=86. Calculează accuracy, precision, recall și F1 pentru clasa pozitivă. De ce e riscant să amesteci exemplare din aceeași specie între train și test dacă vei întâlni specii noi?</p>
-          <details><summary>Vezi soluția</summary><p>Accuracy=94/100=94%. Precision=8/10=0,8. Recall=8/12≈0,667. F1=16/(16+2+4)≈0,727. Cele 4 cazuri pozitive ratate se văd în recall chiar cu accuracy ridicată. Pentru specii noi, fă split cu grupuri de specii și învață transformările separat pe fiecare set de antrenare.</p></details>
+          <h3>E9 · Evaluating a classifier</h3>
+          <p>TP=8, FP=2, FN=4, and TN=86. Find accuracy, precision, recall, and F1 for the positive class. Why is it risky to share specimens of the same species across training and test sets when you want to predict unseen species?</p>
+          <details><summary>Show solution</summary><p>Accuracy=94/100=94%. Precision=8/10=0.8. Recall=8/12≈0.667. F1=16/(16+2+4)≈0.727. Recall reveals the four missed positives despite high accuracy. Keep each species in one split and fit preprocessing on the training data of each fold. Otherwise, species-level similarities can inflate test performance.</p></details>
         </article>
         <article class="panel exercise" id="ex-nn">
-          <h3>E10 · Forward și backprop</h3>
-          <p>Un neuron are <code>x=2, w=0,5, b=1, a=ReLU(wx+b)</code>. Ținta t=1, loss <code>L=½(a−t)²</code> și η=0,1. Calculează z, a, L, ∂L/∂w și w după un pas. Păstrează biasul fix.</p>
-          <details><summary>Vezi soluția</summary><p><code>z=2</code>, <code>a=2</code>, <code>L=0,5</code>. Lanțul este <code>∂L/∂w=(a−t)·ReLU′(z)·x=1·1·2=2</code>. Noul <code>w=0,5−0,1·2=0,3</code>.</p></details>
+          <h3>E10 · Forward pass and backpropagation</h3>
+          <p>A neuron has <code>x=2, w=0.5, b=1, a=ReLU(wx+b)</code>. The target is t=1, the loss is <code>L=½(a−t)²</code>, and η=0.1. Compute z, a, L, ∂L/∂w, and w after one gradient step. Keep the bias fixed.</p>
+          <details><summary>Show solution</summary><p><code>z=2</code>, <code>a=2</code>, and <code>L=0.5</code>. By the chain rule, <code>∂L/∂w=(a−t)·ReLU′(z)·x=1·1·2=2</code>. The updated weight is <code>w=0.5−0.1·2=0.3</code>.</p></details>
         </article>
         <article class="panel exercise" id="ex-cv">
-          <h3>E11 · Filtru în Computer Vision</h3>
-          <p>Aplică filtrul tip CNN fără inversarea nucleului, stride 1, padding 0. Găsește dimensiunea și matricea rezultat, apoi aplică max pooling 2×2 cu stride 2.</p>
-          <pre>Imagine    Nucleu
+          <h3>E11 · Computer vision filter</h3>
+          <p>Apply a CNN-style filter with no kernel flip, stride 1, and padding 0. Find the output shape and matrix. Then apply 2×2 max pooling with stride 2.</p>
+          <pre>Image      Kernel
 1  2  0     1   0
 0  1  3     0  −1
 2  1  1</pre>
-          <details><summary>Vezi soluția</summary><p>Dimensiune 2×2. Sus-stânga = 1−1=0, sus-dreapta = 2−3=−1, jos-stânga = 0−1=−1, jos-dreapta = 1−1=0. Rezultatul este <code>[[0,−1],[−1,0]]</code>. Pooling produce <code>[[0]]</code>.</p></details>
+          <details><summary>Show solution</summary><p>The shape is 2×2. Top-left=1−1=0, top-right=2−3=−1, bottom-left=0−1=−1, and bottom-right=1−1=0. The result is <code>[[0,−1],[−1,0]]</code>. Max pooling returns <code>[[0]]</code>.</p></details>
         </article>
         <article class="panel exercise" id="ex-nlp">
-          <h3>E12 · BoW și TF-IDF</h3>
-          <p>D1 „robot vede luna”, D2 „robot vede robot”, D3 „luna apare”. Vocabular <code>[robot, vede, luna, apare]</code>. Scrie BoW pentru D1 și D2, două bigrame din D1, și TF-IDF în D2 pentru <code>robot</code> cu TF brut și IDF=<code>ln(N/df)</code>.</p>
-          <details><summary>Vezi soluția</summary><p>D1=[1,1,1,0], D2=[2,1,0,0]. Bigrame: „robot vede”, „vede luna”. <code>df(robot)=2</code> chiar dacă în D2 apare de două ori. TF-IDF(D2,robot)=2·ln(3/2)≈0,811.</p></details>
+          <h3>E12 · BoW and TF-IDF</h3>
+          <p>D1 “robot sees moon”, D2 “robot sees robot”, D3 “moon rises”. With vocabulary <code>[robot, sees, moon, rises]</code>, write BoW vectors for D1 and D2, two bigrams from D1, and TF-IDF for <code>robot</code> in D2 using raw counts and IDF=<code>ln(N/df)</code>.</p>
+          <details><summary>Show solution</summary><p>D1=[1,1,1,0], D2=[2,1,0,0]. Bigrams: “robot sees”, “sees moon”. <code>df(robot)=2</code> because the word appears in two distinct documents. TF-IDF(D2,robot)=2·ln(3/2)≈0.811.</p></details>
         </article>
       </div>
     </section>
 
-    <section class="section" id="teme" aria-labelledby="topics-title">
-      <h2 id="topics-title">Ce să știi la fiecare temă</h2>
-      <p class="section-intro">Deschide un subiect când un exercițiu sau un flashcard te blochează.</p>
+    <section class="section" id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">What to know by topic</h2>
+      <p class="section-intro">Open a topic when you get stuck on a flashcard or exercise.</p>
       <div class="topics panel">
-        <details><summary>1 · Intro AI și agenți</summary><p>Agentul percepe prin senzori și acționează prin actuatori. Un agent rațional alege acțiunea care maximizează performanța așteptată date informațiile disponibile. PEAS = Performance, Environment, Actuators, Sensors. Știi să alegi între reflex simplu (reguli), bazat pe model (stare internă), pe scop (plănuiește), pe utilitate (compară rezultate) și agent cu învățare. Clasifică mediul pe perechile observabil/parțial, determinist/stochastic, episodic/secvențial, static/dinamic, discret/continuu și un agent/mai mulți.</p></details>
-        <details><summary>2 · Goal trees și formularea problemelor</summary><p>Într-un arbore de scopuri, AND cere toate subscopurile și OR oferă alternative. Frunza este fapt, test sau acțiune elementară după enunț. Exemplu: „ajung la curs” poate fi OR(merg pe jos, iau autobuzul), iar autobuzul poate cere AND(am bilet, prind autobuzul). Dacă problema se rezolvă prin căutare, identifică starea inițială, acțiunile, tranzițiile, testul de scop și costul.</p></details>
-        <details><summary>3 · Sisteme expert și reguli</summary><p>Separă faptele (ce știi) de reguli (ce poți deduce) și motorul de inferență. Forward pornește din fapte și adaugă concluzii când se satisfac premisele. Backward pleacă din scop, încearcă regulile care îl produc și demonstrează premisele. În backward regula cu 2 premise are AND, iar 2 reguli alternative pentru aceeași concluzie au OR. Dacă enunțul cere o ordine a regulilor sau un mod de tratare a ciclurilor, arată-l în trasare. Un fapt nedemonstrat poate rămâne necunoscut.</p></details>
-        <details><summary>4 · Search</summary><p>Frontiera conține nodurile candidate. BFS folosește coadă FIFO și găsește un drum cu adâncime minimă. DFS folosește stivă LIFO și poate rămâne pe o ramură infinită. IDS repetă DFS cu limită crescătoare. UCS ordonează după costul acumulat g, Greedy după estimarea h, A* după f=g+h. Cu costuri nenegative, UCS găsește drumul optim când scopul este extras, dacă algoritmul termină. Pentru completitudine generală pe spații infinite se folosesc ipoteze precum ramificare finită și cost pe pas ≥ ε&gt;0.</p><p>h admisibilă înseamnă h≤costul optim rămas. Consistentă înseamnă h(n)≤c(n,m)+h(m) pentru fiecare arc și h(scop)=0. Cu ipotezele uzuale, A* în arbore admite o euristică admisibilă, iar în graf poate redeschide o stare dacă găsește g mai bun. Consistența permite închiderea definitivă la extragere. Arată mereu când verifici scopul și cum departajezi prioritățile egale.</p></details>
-        <details><summary>5 · Jocuri, minimax și alpha–beta</summary><p>Pentru un joc adversarial determinist, cu doi jucători și scoruri din perspectiva MAX, o frunză dă utilitatea, MAX ia maximul și MIN ia minimul. La limită de adâncime folosești o funcție de evaluare. Transmiți α și β în jos. MAX crește α, MIN scade β. La α≥β sari frații rămași. Ordinea vizitării influențează tăierile și poate schimba mutarea aleasă la egalitate, păstrând valoarea minimax. Să poți marca ordinea frunzelor și toate tăierile.</p></details>
-        <details><summary>6 · CSP și reducerea domeniilor</summary><p>Scrie X (variabile), D (valori posibile) și C (restricții). Forward checking filtrează vecinii după o atribuire. Consistența de arc cere pentru fiecare valoare a lui X un partener valid în domeniul lui Y. În AC-3, când domeniul lui X se schimbă, reconsideri arcele relevante spre X. Un domeniu gol înseamnă conflict, iar un punct fix cu domenii nevide poate avea sau nu o soluție globală. Backtracking încearcă o valoare, propagă și restaurează domeniile la întoarcere. MRV alege variabila neatribuită cu domeniul cel mai mic.</p><p>În Lab 2 construiești ecuații din indicii. Dacă necesarul rămas este 0, toate vecinele ascunse relevante sunt sigure. Dacă necesarul este egal cu numărul lor, toate sunt mine. Dacă o mulțime este inclusă în alta, scazi ecuațiile. În lipsa unei decizii certe, enumerarea atribuirilor compatibile permite estimarea riscului cu ipoteza adecvată.</p></details>
-        <details><summary>7 · Machine learning și one-shot</summary><p>Supervizat: înveți din perechi x/etichetă. Nesupervizat: cauți structură fără etichete. Reinforcement learning: agentul învață din recompense. În modelul simbolic one-shot al lui Winston, pornești de la un pozitiv reprezentat prin părți, atribute și relații. Un pozitiv cu o variație cere generalizare: <em>climb-tree</em> urcă în ierarhie, <em>extend-set</em> adaugă o valoare, <em>close-interval</em> lărgește un interval, <em>drop-link</em> relaxează modelul eliminând o condiție. Un negativ suficient de asemănător (near miss) izolează o diferență: <em>require-link</em> face obligatorie relația care lipsește, <em>forbid-link</em> interzice relația nedorită care apare.</p></details>
-        <details><summary>8 · Identification trees și disorder</summary><p>Calculezi entropia claselor în fiecare ramură, apoi faci media ponderată după câte exemple au ajuns acolo. <code>H=−Σp log₂ p</code>, <code>D=Σ(nᵥ/n)Hᵥ</code>. Alegi testul cu D minim și repeți local pe ramurile mixte. Echivalent, maximizezi câștigul de informație <code>H(părinte)−D</code> pentru același părinte. La atribute numerice poți compara praguri candidate între valori distincte, conform enunțului. O ramură pură dă entropie 0.</p></details>
-        <details><summary>9 · Clasificare, regresie și ensemble</summary><p>Regresia liniară estimează o valoare continuă <code>w·x+b</code>. Regresia logistică transformă același scor prin sigmoid și aplică un prag probabilității. k-NN votează după vecinii cei mai apropiați. Un arbore decide prin teste. Bagging agregă modele antrenate pe eșantioane resamplate. Random Forest folosește arbori și selecție aleatorie de atribute la split. Boosting adaugă modele unul după altul, reducând erorile anterioare conform metodei.</p><p>Lab 3: <code>family</code> este ținta clasificării. Precision răspunde „dintre predicțiile pozitive, câte sunt corecte?”, recall „dintre pozitivele reale, câte le-am găsit?”. Macro-F1 acordă pondere egală claselor. Păstrează speciile în fold-uri distincte când testezi generalizarea la specii noi. K-means repetă atribuirea la centroidul cel mai apropiat și recalcularea centroizilor. PCA proiectează datele pe direcții cu varianță mare; comparația clusterelor cu clasele se face după clustering.</p></details>
-        <details><summary>10 · Rețele neuronale</summary><p>Un neuron calculează z=w·x+b, apoi a=φ(z). ReLU păstrează partea pozitivă, sigmoid mapează în (0,1), softmax normalizează scoruri pentru mai multe clase. Forward calculează predicția și funcția de pierdere. Backprop transmite derivatele cu regula lanțului. Gradient descent aplică actualizarea w←w−η·∂L/∂w. Fără neliniaritate între straturi, compunerea afină rămâne afină și nu separă XOR.</p></details>
-        <details><summary>11 · Computer Vision</summary><p>Clasificare: etichetă de imagine. Detecție: clase și poziții prin dreptunghiuri (bounding boxes). Segmentare semantică: etichetă pentru fiecare pixel. Un filtru local se deplasează și însumează produse element cu element. Convenția CNN folosește frecvent corelația, cu nucleu neîntors. Formula pe axă (dilatare 1): <code>⌊(N+2P−K)/S⌋+1</code>. P este padding pe fiecare margine, K mărimea nucleului, S stride. Pooling rezumă ferestre locale. Reprezentări clasice: filtre de margini, trăsături și clasificator.</p></details>
-        <details><summary>12 · Natural Language Processing</summary><p>Tokenizarea segmentează textul în unități (cuvinte, subcuvinte, caractere). Bag-of-Words numără termenii și elimină ordinea. N-grams rețin secvențe locale. TF-IDF favorizează termeni care apar în document și sunt rari în corpus. Embeddings dau reprezentări vectoriale dense. Sarcini: clasificare de text, analiză de sentiment, NER (extrage entități), traducere și modele de limbaj. Dacă primești un corpus mic, scrie vocabularul și tie-break-ul dat înainte să construiești vectorii.</p></details>
+        <details><summary>1 · Introduction to AI and agents</summary><p>Agents perceive through sensors and act through actuators. A rational agent selects the action with the highest expected performance given what it knows. PEAS means Performance measure, Environment, Actuators, Sensors. Recognize simple reflex agents (rules), model-based agents (internal state), goal-based agents (planning), utility-based agents (ranking outcomes), and learning agents. Classify environments by observability, determinism, whether decisions are episodic or sequential, whether the environment is static or dynamic, discreteness, and the number of agents.</p></details>
+        <details><summary>2 · Goal trees and problem formulation</summary><p>AND requires all its subgoals. OR offers alternatives. A leaf can represent a fact, a test, or an elementary action. For example, “get to class” could be OR(walk, take bus), while taking the bus could require AND(have ticket, catch bus). For a search problem, state the initial state, actions, transitions, goal test, and path cost.</p></details>
+        <details><summary>3 · Rule-based expert systems</summary><p>A knowledge base contains facts and rules. An inference engine applies them. Forward chaining starts with facts and adds conclusions from satisfied rules. Backward chaining starts with a goal and proves the premises of rules that conclude it. Multiple premises in one rule form an AND node. Alternative rules for the same conclusion form an OR node. In an open-world model, failure to prove a fact can leave it unknown.</p></details>
+        <details><summary>4 · Uninformed and informed search</summary><p>The frontier holds candidates. BFS uses a FIFO queue and reaches a goal at minimum depth. DFS uses a LIFO stack and can get stuck on an infinite branch. Iterative deepening repeats depth-limited search with increasing limits. UCS prioritizes accumulated cost g. Greedy prioritizes remaining-cost estimate h. A* prioritizes f=g+h. With nonnegative costs, UCS returns an optimal path when it removes the goal if the search terminates. Common completeness assumptions for infinite spaces include finite branching and step costs bounded below by ε&gt;0.</p><p>An admissible heuristic satisfies h≤true remaining cost. A consistent heuristic satisfies h(n)≤c(n,m)+h(m) on each edge and h(goal)=0. Under standard assumptions, admissibility suffices for A* tree search and graph search with reopening. Consistency allows a state to stay closed once removed. Record the frontier, goal-test timing, and tie-breaking rule.</p></details>
+        <details><summary>5 · Adversarial search</summary><p>For a deterministic, two-player zero-sum game, score leaves from MAX's perspective. MAX takes the largest child value and MIN takes the smallest. At a depth cutoff, use an evaluation function. Pass α and β down. MAX increases α, MIN decreases β, and the remaining siblings are pruned at α≥β. Visit order affects pruning and can resolve ties differently. The minimax value stays the same.</p></details>
+        <details><summary>6 · CSPs and domain reduction</summary><p>State the variables X, domains D, and constraints C. Forward checking filters neighboring domains after an assignment. An arc X→Y is consistent if each value in D(X) has support in D(Y). When D(X) changes in AC-3, reconsider the incoming arcs that may have lost support. An empty domain signals failure. Arc consistency with nonempty domains may still leave a globally unsatisfiable problem. In backtracking, restore domains when undoing an assignment. MRV chooses an unassigned variable with the fewest remaining values.</p><p>For Minesweeper, write one sum per clue. Subtract known mines from it. A remaining sum of zero makes every relevant hidden cell safe. A remaining sum equal to the number of hidden cells makes each a mine. If one cell set is a subset of another, subtract the equations. Compatible assignments can be used to estimate risk under an explicit probability assumption.</p></details>
+        <details><summary>7 · Machine learning and one-shot learning</summary><p>Supervised learning uses labels, unsupervised learning finds structure, and reinforcement learning uses rewards from interaction. In Winston's symbolic one-shot model, the first positive example supplies parts, attributes, and relations. A different positive may require generalization: <em>climb-tree</em> uses a broader category, <em>extend-set</em> adds an allowed value, <em>close-interval</em> widens a range, and <em>drop-link</em> removes a restriction. A near miss is a negative example that isolates a small difference. Use <em>require-link</em> when a needed relation is missing or <em>forbid-link</em> when an unwanted relation appears.</p></details>
+        <details><summary>8 · Identification trees and disorder</summary><p>Calculate the entropy of class labels in each child and weight by the number of examples reaching it. <code>H=−Σp log₂p</code>, <code>D=Σ(nᵥ/n)Hᵥ</code>. Choose the test with minimum disorder and repeat in mixed branches. For a fixed parent, that maximizes <code>H(parent)−D</code>. When evaluating numeric tests, compare allowable thresholds between distinct values as specified by the question. A pure branch has entropy zero.</p></details>
+        <details><summary>9 · Classification, regression, and ensembles</summary><p>Linear regression estimates a continuous value <code>w·x+b</code>. Logistic regression transforms the score with sigmoid and classifies using a probability threshold. k-NN votes among nearby labeled examples. Decision trees follow tests. Bagging aggregates models trained on resampled data. Random Forest adds random feature subsets at splits. Boosting adds models sequentially to improve the ensemble.</p><p>In Lab 3, <code>family</code> is the classification target. Precision measures the fraction of predicted positives that are correct. Recall measures the fraction of real positives found. Macro-F1 gives each class equal weight. Use species-grouped splits to evaluate generalization to unseen species. K-means alternates assignment to the nearest centroid with recomputing centroids. PCA projects data onto directions of high variance. Compare clusters with labels after clustering.</p></details>
+        <details><summary>10 · Neural networks</summary><p>A neuron computes z=w·x+b and a=φ(z). ReLU keeps the positive part, sigmoid maps to (0,1), and softmax normalizes scores across classes. The forward pass computes predictions and loss. Backpropagation computes derivatives by the chain rule. Gradient descent updates parameters with w←w−η·∂L/∂w. A composition of affine layers remains affine without nonlinear activations. XOR cannot be separated by one affine boundary.</p></details>
+        <details><summary>11 · Computer vision</summary><p>Classification gives an image label. Detection gives classes and bounding boxes. Semantic segmentation gives a class per pixel. A local filter slides over the image and sums elementwise products. CNN libraries often implement cross-correlation without flipping the kernel. The output size per axis for dilation 1 is <code>⌊(N+2P−K)/S⌋+1</code>, where P is padding per side, K is kernel size, and S is stride. Pooling summarizes each window.</p></details>
+        <details><summary>12 · Natural language processing</summary><p>Tokenization splits text into units such as words, subwords, or characters. Bag-of-words records counts and discards order. N-grams retain local order. TF-IDF weights terms by their frequency in the document and rarity in the corpus. Embeddings represent units as dense vectors. Typical tasks include sentiment analysis, named entity recognition, translation, and language modeling. For a small exercise, state the vocabulary order before writing count vectors.</p></details>
       </div>
     </section>
 
     <footer class="footer">
-      <p>Tematica și regulile provin din anunțul FIA. Exemplele de laborator urmează cele trei teme verificate: sisteme expert, Minesweeper și clasificarea ciupercilor. Ordinea de studiu este o recomandare pentru antrenament.</p>
-      <p>Exerciții suplimentare după tipul problemei: <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/problem-solving-videos/">MIT 6.034 rezolvări</a>, <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/pages/exams/">MIT 6.034 arhivă de examene</a>.</p>
+      <p>The course announcement provides the topics and exam rules. The three lab themes are expert systems, Minesweeper, and mushroom classification. The practice exercises and study plan are independent study materials.</p>
+      <p>More practice by topic: <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/problem-solving-videos/">MIT 6.034 problem-solving videos</a> and <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/pages/exams/">MIT 6.034 past exams</a>.</p>
     </footer>
   </main>
 </body>

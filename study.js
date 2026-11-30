@@ -1,75 +1,75 @@
 const topics = [
-  ['Agenți', [
-    ['Ce înseamnă că un agent este rațional?', 'Alege acțiunea cu performanță așteptată maximă, date istoricul percepțiilor, cunoștințele și acțiunile disponibile.'],
-    ['Ce reprezintă PEAS?', 'Performance measure, Environment, Actuators, Sensors. La Minesweeper: câștig fără mină, tabla, click/marcaj, indicii dezvăluite.'],
-    ['De ce Minesweeper este parțial observabil și secvențial?', 'Minele din celulele ascunse nu se văd. Un click dezvăluie informație care schimbă mutările viitoare.'],
-    ['Cum diferă un agent reflex de unul bazat pe scop sau utilitate?', 'Reflexul aplică reguli la percepție. Cel bazat pe scop planifică pentru o stare dorită. Utilitatea permite și comparații între rezultate.'],
+  ['Agents', [
+    ['What makes an agent rational?', 'It chooses the action with the highest expected performance given its percept history, knowledge, and available actions.'],
+    ['What does PEAS stand for?', 'Performance measure, Environment, Actuators, Sensors. In Minesweeper: win without a mine, the board, click or flag, revealed clues.'],
+    ['Why is Minesweeper partially observable and sequential?', 'Hidden cells conceal mines. Clicking reveals information that influences future moves.'],
+    ['How do reflex, goal-based, and utility-based agents differ?', 'A reflex agent applies rules to percepts. A goal-based agent plans toward a target state. A utility-based agent can rank outcomes.'],
   ]],
   ['Goal trees', [
-    ['Când reușește un nod AND? Dar OR?', 'AND cere ca toate subscopurile să reușească. OR cere ca minimum o alternativă să reușească.'],
-    ['Cum modelezi G dacă se poate obține din A și B împreună sau doar din C?', 'G = OR(AND(A,B), C). În reguli, A ∧ B → G și C → G.'],
-    ['Care sunt cele cinci componente ale unei probleme de căutare?', 'Stare inițială, acțiuni posibile, tranziții, test de scop și costul drumului.'],
-    ['Ce este o stare și ce conține în plus un nod de căutare?', 'Starea descrie situația. Un nod de căutare poate memora părintele, acțiunea, adâncimea și costul pentru un anumit drum la acea stare.'],
+    ['When does an AND node succeed? What about OR?', 'AND requires every subgoal to succeed. OR succeeds when at least one alternative succeeds.'],
+    ['How do you represent G if it follows from A and B together or from C alone?', 'G = OR(AND(A,B), C). The rules are A ∧ B → G and C → G.'],
+    ['What are the five parts of a search problem?', 'Initial state, available actions, transitions, goal test, and path cost.'],
+    ['What is a state, and what extra information can a search node hold?', 'A state describes a situation. A search node can hold the parent, action, depth, and cost for a particular path to that state.'],
   ]],
-  ['Sisteme expert', [
-    ['Din ce pornește forward chaining?', 'Din faptele cunoscute. Aplică regulile cu premise satisfăcute până când obții scopul sau nu mai apar fapte noi.'],
-    ['Din ce pornește backward chaining?', 'Din scop. Caută regulile care au scopul drept concluzie, apoi demonstrează premisele lor ca subscopuri.'],
-    ['Ai A, B și regulile A ∧ B → C, C → D. Care este trasarea forward?', 'A și B permit C. C permite D. În backward pentru D verifici C, apoi A și B.'],
-    ['Dacă backward chaining nu poate demonstra un fapt, e automat fals?', 'Într-un model cu informații incomplete rămâne necunoscut. Aplici regula de lume închisă doar dacă enunțul o presupune.'],
+  ['Expert systems', [
+    ['Where does forward chaining start?', 'Start with known facts. Fire rules with satisfied premises until you reach the goal or derive no new facts.'],
+    ['Where does backward chaining start?', 'Start with the goal. Find rules that conclude it and prove their premises as subgoals.'],
+    ['Given A, B, A ∧ B → C, and C → D, give the forward trace.', 'A and B derive C, then C derives D. To prove D backward, check C, then A and B.'],
+    ['What does failure to prove a fact mean in an open-world model?', 'The fact remains unknown. Treat failure as false only if the problem assumes a closed world.'],
   ]],
   ['Search', [
-    ['Ce priorități folosesc UCS, Greedy și A*?', 'UCS minimizează g (costul acumulat), Greedy minimizează h (estimarea rămasă), A* minimizează g+h.'],
-    ['Cum funcționează BFS, DFS și IDS?', 'BFS extrage FIFO și găsește un drum cu număr minim de muchii. DFS extrage LIFO. IDS repetă DFS cu limite de adâncime 0,1,2,…'],
-    ['Când testezi scopul la UCS și A*? Ce faci dacă găsești un g mai mic?', 'Testezi când scoți nodul din frontieră. Cu un drum mai ieftin actualizezi g și părintele. Redeschizi dacă varianta algoritmului o cere.'],
-    ['Diferența dintre h admisibilă și consistentă?', 'Admisibilă: h(n)≤h*(n). Consistentă: h(n)≤c(n,m)+h(m) pe fiecare arc și h(scop)=0. A* graph search cu noduri închise definitiv folosește consistența.'],
+    ['What do UCS, Greedy, and A* prioritize?', 'UCS minimizes g (cost so far), Greedy minimizes h (estimated cost remaining), and A* minimizes g+h.'],
+    ['How do BFS, DFS, and IDS choose nodes?', 'BFS removes FIFO and finds a path with the fewest edges. DFS removes LIFO. IDS repeats DFS with depth limits 0,1,2,…'],
+    ['When do UCS and A* test for the goal? What if you find a lower g?', 'Test the node on removal from the frontier. Lower g and update the parent if you find a cheaper path. Reopen closed states when the variant requires it.'],
+    ['What is the difference between admissible and consistent heuristics?', 'Admissible: h(n)≤h*(n). Consistent: h(n)≤c(n,m)+h(m) on every edge, with h(goal)=0. Consistency supports A* graph search with permanent closure.'],
   ]],
-  ['Minimax și alpha–beta', [
-    ['Cine ia min și cine ia max?', 'MAX maximizează scorul, MIN îl minimizează. Calculezi din frunze spre rădăcină, cu utilități din perspectiva lui MAX.'],
-    ['Cum actualizezi α și β? Când tai?', 'La MAX: α←max(α,valoare). La MIN: β←min(β,valoare). Tai restul fraților când α≥β.'],
-    ['MAX are MIN(3,5) și MIN(2,9), stânga spre dreapta. Ce se taie?', 'Primul MIN dă 3 și α devine 3. La al doilea, după 2 avem β=2≤α. Tai 9 și alegi primul copil cu valoarea 3.'],
-    ['Ce schimbă ordinea frunzelor pentru alpha–beta?', 'Schimbă câte noduri sunt evaluate și unde se taie. Valoarea minimax de la rădăcină rămâne aceeași.'],
+  ['Minimax and alpha–beta', [
+    ['Which nodes take the minimum and which take the maximum?', 'MAX maximizes and MIN minimizes. Compute values from leaves to root using utilities from MAX’s perspective.'],
+    ['How do you update α and β? When do you prune?', 'At MAX: α←max(α,value). At MIN: β←min(β,value). Prune the remaining children when α≥β.'],
+    ['MAX has MIN(3,5) and MIN(2,9), left to right. What gets pruned?', 'The first MIN returns 3, so α=3. At the second, β=2 after its first leaf. Since 2≤3, prune 9 and choose the first child with value 3.'],
+    ['How does visit order affect alpha–beta?', 'It changes where pruning occurs and how many nodes are evaluated. The minimax value at the root stays the same.'],
   ]],
-  ['CSP și Minesweeper', [
-    ['Care sunt componentele unui CSP?', 'Variabile X, domeniile lor D și constrângerile C. O soluție atribuie tuturor variabilelor valori care satisfac C.'],
-    ['Ce face REVISE(X,Y) în AC-3?', 'Șterge din D(X) valorile fără partener valid în D(Y). Dacă D(X) se schimbă, reconsideri arcele relevante spre X. Un domeniu gol înseamnă conflict.'],
-    ['Ai A+B=1 și A+B+C=1, cu 0=sigur. Ce deduci?', 'Scazi ecuațiile și obții C=0. A și B rămân fiecare nedeterminate, iar exact una este mină.'],
-    ['Ce înseamnă MRV și ce faci când propagarea se blochează?', 'MRV selectează variabila neatribuită cu cel mai mic domeniu. Încerci o valoare, propagi și revii dacă apare conflict.'],
+  ['CSPs and Minesweeper', [
+    ['What are the components of a CSP?', 'Variables X, their domains D, and constraints C. A solution assigns values to all variables while satisfying C.'],
+    ['What does REVISE(X,Y) do in AC-3?', 'It removes values from D(X) if they have no support in D(Y). If D(X) changes, reconsider relevant arcs into X. An empty domain signals conflict.'],
+    ['Given A+B=1 and A+B+C=1, with 0 meaning safe, what follows?', 'Subtract to get C=0. A and B are individually undetermined, and exactly one is a mine.'],
+    ['What does MRV mean, and what can you do if propagation stalls?', 'Minimum remaining values selects the unassigned variable with the smallest domain. Try a value, propagate, and backtrack on conflict.'],
   ]],
-  ['ML și one-shot', [
-    ['Cum diferă învățarea supervizată, nesupervizată și prin recompensă?', 'Supervizată: folosești etichete. Nesupervizată: cauți structură fără etichete. Prin recompensă: înveți să alegi acțiuni prin interacțiune.'],
-    ['Cum începe modelul simbolic one-shot? Ce faci cu un pozitiv nou?', 'Primul pozitiv inițializează un model cu părți și relații. Un pozitiv cu variații poate generaliza modelul.'],
-    ['Ce este un near miss? Când alegi require-link sau forbid-link?', 'Un negativ foarte asemănător cu un pozitiv. Require-link când relația necesară lipsește; forbid-link când apare o relație nedorită.'],
-    ['Ce fac climb-tree, extend-set, close-interval și drop-link?', 'Generalizează prin categorie mai largă, extinderea unei mulțimi, lărgirea unui interval sau eliminarea unei condiții, în această ordine.'],
+  ['ML and one-shot learning', [
+    ['How do supervised, unsupervised, and reinforcement learning differ?', 'Supervised learning uses labels. Unsupervised learning finds structure without labels. Reinforcement learning improves decisions from rewards.'],
+    ['How does the symbolic one-shot model start? How do you handle a new positive?', 'The first positive supplies parts and relations. A positive with a new variation can lead to generalization.'],
+    ['What is a near miss? When do you use require-link or forbid-link?', 'It is a negative example very close to a positive. Use require-link for a missing necessary relation. Use forbid-link for an unwanted relation that appears.'],
+    ['What do climb-tree, extend-set, close-interval, and drop-link do?', 'They generalize by using a broader category, extending a set, widening a range, or removing a restriction, respectively.'],
   ]],
   ['Identification trees', [
-    ['Care este formula entropiei? Ce valori au 4+/0− și 2+/2−?', 'H=−Σpᵢ log₂pᵢ, cu 0 log₂0=0. Entropiile sunt 0 și 1 bit.'],
-    ['Ce înseamnă disorder pentru un test?', 'Media entropiilor ramurilor cu ponderile nᵥ/n. Alegi testul cu disorder minim și repeți în ramurile mixte.'],
-    ['Ramurile au 2 exemple pure și 6 exemple la 50/50. Cât e disorder?', 'D=(2/8)·0+(6/8)·1=0,75. Pentru un părinte cu 5+/3−, gain≈0,954−0,75=0,204 biți.'],
-    ['Cum sunt legate information gain și disorder?', 'Gain=H(părinte)−disorder. Pentru același părinte, disorder mai mic înseamnă gain mai mare.'],
+    ['What is the entropy formula? What are the entropies of 4+/0− and 2+/2−?', 'H=−Σpᵢ log₂pᵢ, with 0 log₂0=0. The entropies are 0 and 1 bit.'],
+    ['What does disorder mean for a test?', 'It is the average child entropy, weighted by each child’s fraction nᵥ/n. Choose the lowest disorder and repeat in mixed branches.'],
+    ['One branch has 2 pure examples and the other has 6 evenly split. Find disorder.', 'D=(2/8)·0+(6/8)·1=0.75. For a 5+/3− parent, gain≈0.954−0.75=0.204 bits.'],
+    ['How are information gain and disorder related?', 'Gain=H(parent)−disorder. For the same parent, lower disorder means higher gain.'],
   ]],
-  ['Clasificare și ensemble', [
-    ['Ieșirea liniară și logistică pentru z=0? Clasa la prag ≥0,5?', 'Liniară: 0. Logistică: sigmoid(0)=0,5. Cu convenția ≥0,5, clasa este 1.'],
-    ['Diferența dintre Random Forest și boosting?', 'Random Forest agregă arbori din eșantioane resamplate și subseturi aleatorii de atribute. Boosting adaugă modele secvențial pentru a reduce eroarea ansamblului.'],
-    ['Ce măsoară precision, recall și macro-F1?', 'Precision=TP/(TP+FP), recall=TP/(TP+FN). F1 este media armonică a lor. Macro-F1 este media F1 calculate separat pentru fiecare clasă.'],
-    ['Ce prezici în Lab 3 și cum verifici performanța pe specii noi?', 'Prezici familia ciupercii. Grupezi exemplarele după specie la split și înveți transformările pe setul de antrenare din fiecare fold.'],
+  ['Classification and ensembles', [
+    ['What are the linear and logistic outputs for z=0? Which class at p≥0.5?', 'Linear: 0. Logistic: sigmoid(0)=0.5. Under the given threshold rule, the class is 1.'],
+    ['How do Random Forest and boosting differ?', 'Random Forest aggregates trees trained with resampling and random feature subsets. Boosting adds models sequentially to improve the ensemble.'],
+    ['What do precision, recall, and macro-F1 measure?', 'Precision=TP/(TP+FP), recall=TP/(TP+FN). F1 is their harmonic mean. Macro-F1 averages the F1 score of each class equally.'],
+    ['What is the target in Lab 3 and how do you evaluate on unseen species?', 'The target is the mushroom family. Keep each species in one split and fit transformations on each training fold.'],
   ]],
-  ['Rețele neuronale', [
-    ['Ce calculează un neuron la forward?', 'z=w·x+b, apoi a=φ(z). Într-un model antrenat, predicția este comparată cu ținta pentru a calcula loss.'],
-    ['Care este pasul de gradient descent?', 'w←w−η·∂L/∂w. Backprop obține derivatele prin regula lanțului.'],
-    ['Pentru ReLU, cât sunt a și derivata dacă z=−2? Dar z=3?', 'z=−2: a=0, derivata 0. z=3: a=3, derivata 1. La z=0 derivata clasică nu există.'],
-    ['De ce ai nevoie de activări neliniare pentru XOR?', 'Mai multe transformări afine succesive se compun într-o singură transformare afină. XOR nu este liniar separabil.'],
+  ['Neural networks', [
+    ['What does a neuron compute in the forward pass?', 'First z=w·x+b, then a=φ(z). During training, the loss compares the prediction with its target.'],
+    ['What is the gradient descent step?', 'w←w−η·∂L/∂w. Backpropagation finds derivatives by the chain rule.'],
+    ['For ReLU, give a and its derivative at z=−2 and z=3.', 'At z=−2, a=0 and derivative=0. At z=3, a=3 and derivative=1. The ordinary derivative is undefined at z=0.'],
+    ['Why do you need nonlinear activations to learn XOR?', 'Successive affine transformations collapse into one affine transformation. XOR is not linearly separable.'],
   ]],
   ['Computer Vision', [
-    ['Diferența dintre clasificare, detecție și segmentare semantică?', 'Clasificare: etichetă de imagine. Detecție: clase și dreptunghiuri. Segmentare semantică: o clasă pentru fiecare pixel.'],
-    ['Cum calculezi o celulă a ieșirii unui filtru?', 'Suprapui nucleul pe fereastra imaginii, înmulțești poziție cu poziție și însumezi. Verifici convenția pentru întoarcerea nucleului.'],
-    ['Imagine 7×7, nucleu 3×3, padding 1, stride 2. Ce dimensiune obții?', '⌊(7+2·1−3)/2⌋+1=4 pe axă, deci 4×4, cu dilatare 1.'],
-    ['Ce face max pooling pe fereastra [[1,5],[4,2]]?', 'Returnează maximul 5. Stride și dimensiunea ferestrei determină câte valori de ieșire ai.'],
+    ['How do classification, detection, and semantic segmentation differ?', 'Classification gives an image label. Detection gives classes and bounding boxes. Semantic segmentation labels each pixel.'],
+    ['How do you compute one filter output cell?', 'Align the kernel with the image window, multiply corresponding entries, and sum. Check whether the kernel should be flipped.'],
+    ['For a 7×7 image, 3×3 kernel, padding 1, and stride 2, what is the output?', '⌊(7+2·1−3)/2⌋+1=4 per axis, so 4×4 with dilation 1.'],
+    ['What does max pooling return for the window [[1,5],[4,2]]?', 'It returns 5. Stride and window size determine how many outputs you get.'],
   ]],
   ['NLP', [
-    ['Ce face tokenizarea?', 'Descompune textul în unități, de exemplu cuvinte, subcuvinte sau caractere.'],
-    ['Cu vocabular [robot,luna], care este BoW pentru „robot luna robot”?', '[2,1]. BoW numără aparițiile în ordinea vocabularului.'],
-    ['Ce este df în TF-IDF și ce se întâmplă dacă df=N?', 'df este numărul de documente care conțin termenul. În varianta IDF=ln(N/df), df=N dă IDF=0.'],
-    ['Cum diferă bigramele de embeddings?', 'Bigramele rețin perechi adiacente și deci ordine locală. Embeddings codifică unități ca vectori denși învățați sau furnizați de un model.'],
+    ['What does tokenization do?', 'It splits text into units such as words, subwords, or characters.'],
+    ['With vocabulary [robot,moon], what is the BoW vector for “robot moon robot”?', '[2,1]. Bag-of-words counts occurrences in vocabulary order.'],
+    ['What is df in TF-IDF and what happens when df=N?', 'df is the number of documents containing the term. With IDF=ln(N/df), df=N gives IDF=0.'],
+    ['How do bigrams and embeddings differ?', 'Bigrams preserve adjacent pairs, which encode local order. Embeddings represent units with dense vectors learned or produced by a model.'],
   ]],
 ];
 
@@ -101,7 +101,7 @@ topics.forEach(([topic], index) => topicFilter.add(new Option(topic, String(inde
 
 function reveal(show) {
   answer.hidden = !show;
-  flip.textContent = show ? 'Ascunde răspunsul' : 'Arată răspunsul';
+  flip.textContent = show ? 'Hide answer' : 'Show answer';
   flip.setAttribute('aria-expanded', String(show));
   again.disabled = !show;
   known.disabled = !show;
@@ -111,12 +111,12 @@ function renderCard() {
   const card = visibleCards[current];
   const learned = cards.filter(({ id }) => statuses[id] === 'known').length;
   const review = cards.filter(({ id }) => statuses[id] === 'again').length;
-  byId('position').textContent = card ? `Card ${current + 1} / ${visibleCards.length}` : '0 carduri';
-  byId('mastered').textContent = `${learned} / ${cards.length} învățate · ${review} de repetat`;
+  byId('position').textContent = card ? `Card ${current + 1} / ${visibleCards.length}` : '0 cards';
+  byId('mastered').textContent = `${learned} / ${cards.length} learned · ${review} to review`;
   byId('progress').max = cards.length;
   byId('progress').value = learned;
   byId('card-topic').textContent = card?.topic ?? '';
-  byId('question').textContent = card?.question ?? 'Nu ai carduri marcate pentru repetare aici.';
+  byId('question').textContent = card?.question ?? 'No cards marked for review in this topic.';
   answer.textContent = card?.answer ?? '';
   flip.disabled = !card;
   previous.disabled = visibleCards.length < 2;
